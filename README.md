@@ -14,6 +14,7 @@
 - 深色玻璃态“天行中枢系统”统一视觉
 - 多智能体指挥台
 - 任务调度看板
+- 模型健康检查与模型配置写入向导
 - 记忆中心
 - 工具链矩阵
 - 协作可见性控制
@@ -29,6 +30,11 @@
 - 支持从以下来源合并模型目录：
   - `%USERPROFILE%/.openclaw/openclaw.json`
   - `%USERPROFILE%/.openclaw/agents/main/agent/models.json`
+- 模型健康页默认只展示 `agents.defaults.models` 中已配置启用的模型
+- 可切换查看全部发现到的 provider/model
+- 支持单模型真实调用测试，测试结果可持久化到本地忽略文件
+- 支持通过模板添加模型配置：OpenAI 兼容、Anthropic Messages、OpenRouter、MiniMax
+- 添加模型时采用“预览 → 自动备份 → 确认写入 → JSON 校验 → 刷新”的安全流程
 - `chat.send` 会携带 `model` 参数，支持模型覆盖链路
 - Gateway 在线状态显示
 
@@ -55,6 +61,7 @@
 - ESLint 9 flat config
 - 自动化 smoke 检查
 - 系统诊断页
+- 模型健康检查页
 - 手测 checklist
 - Markdown 测试报告导出
 
@@ -88,10 +95,11 @@ npm run verify
    - 模型数量正常
    - Agent 数量正常
    - `office-settings.json` 路径正确
-4. 打开“手测清单”页。
-5. 按内置 11 项测试逐项执行。
-6. 对失败项填写备注。
-7. 导出 Markdown 测试报告。
+4. 打开“模型健康”页，确认已配置模型、测试结果和添加模型向导正常。
+5. 打开“手测清单”页。
+6. 按内置测试逐项执行。
+7. 对失败项填写备注。
+8. 导出 Markdown 测试报告。
 
 ## 关键文件
 
@@ -105,6 +113,7 @@ src/renderer/src/components/AgentWorkspace.tsx
 src/renderer/src/components/AgentManager.tsx
 src/renderer/src/components/MemoryBrowser.tsx
 src/renderer/src/components/DiagnosticsView.tsx
+src/renderer/src/components/ModelHealthView.tsx
 src/renderer/src/components/TestChecklistView.tsx
 scripts/smoke-check.cjs                   # 自动化冒烟检查
 ```
@@ -132,13 +141,15 @@ Office 运行时配置保存到：
 - `sessions:list` 当前读取 Office 缓存，为后续真实 Gateway session API 预留入口。
 - 多模型会诊已经传递 `model` 参数，但最终是否生效取决于 Gateway `chat.send` 对 model override 的支持。
 - 记忆中心只允许访问 workspace 内文件，避免越权读取。
+- 模型配置写入会自动备份 OpenClaw 配置文件，备份文件不会进入 Git。
+- API Key、模型测试结果、本地环境文件不会提交到公开仓库。
 
-## ���ղ����嵥
+## 验收测试清单
 
-��һ����ִ�е����ղ����嵥λ�ڣ�
+第一版可执行的验收测试清单位于：
 
 ```text
 FINAL_TEST_CHECKLIST.md
 ```
 
-�����ǣ�������ϡ�Agent ע�������ģ�ͻ����������ʷ���������ġ����ó־û����ļ���ק���ֲⱨ�桢�Զ����ع����֪�߽�ȷ�ϡ�
+覆盖范围包括：启动诊断、Agent 注册表、多模型会诊、任务看板、历史导出、记忆中心、设置持久化、文件拖拽、手测报告、自动回归和可知边界确认。
