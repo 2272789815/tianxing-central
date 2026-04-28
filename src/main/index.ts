@@ -7,8 +7,8 @@ import WebSocket from 'ws'
 import { homedir } from 'os'
 
 // ── Gateway Config ──────────────────────────────────────────────────────────
-const FALLBACK_GATEWAY_TOKEN = 'a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6'
-const FALLBACK_GATEWAY_PORT = 18789
+const FALLBACK_GATEWAY_TOKEN = process.env['OPENCLAW_GATEWAY_TOKEN'] || ''
+const FALLBACK_GATEWAY_PORT = Number(process.env['OPENCLAW_GATEWAY_PORT'] || 18789)
 const GATEWAY_PROTOCOL = 3
 const APP_CLIENT_ID = 'openclaw-tui' // treated as operator UI without browser-origin enforcement
 

@@ -4,7 +4,10 @@ dist/
 build/
 *.log
 .env
-.env.local
+.env.*
+!.env.example
 .DS_Store
 Thumbs.db
-*.lock
+model-test-results.json
+*.bak-model-manager-*
+*.local
