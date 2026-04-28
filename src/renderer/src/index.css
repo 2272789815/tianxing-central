@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scrollbar-color: rgba(34, 211, 238, 0.32) rgba(2, 6, 23, 0.72);
+    scrollbar-width: thin;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 211, 238, 0.28) rgba(15, 23, 42, 0.48);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(2, 6, 23, 0.42);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.42), rgba(14, 165, 233, 0.28));
+    border: 2px solid rgba(2, 6, 23, 0.72);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(103, 232, 249, 0.62), rgba(34, 211, 238, 0.42));
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
